@@ -73,11 +73,11 @@
   <h2><span class="day">12.31</span> 1701 跨年夜</h2>
   <p class="sub">「声生不息」Space Circle × 1701 Music Park 跨年特场</p>
   <div class="card">
-    <div class="row"><div class="time">下午</div><div class="what">入住麓枫酒店放行李<small>楚翘城内，安德门大街57号，1701 同址</small></div></div>
+    <div class="row"><div class="time">下午</div><div class="what">入住酒店放行李<small>楚翘城附近，1701 同址一带</small></div></div>
     <div class="row"><div class="time">16:00 前后</div><div class="what">1号线去新街口吃晚饭<small>首选小厨娘淮扬菜（艾尚天地）；或南京大牌档「家1994」（德基三期青石街，一期旧店暂定营业别去错）；或老门东寻魏·金陵十二菜、竹里馆（回程多留15分钟）</small></div></div>
     <div class="row"><div class="time">17:00–18:30</div><div class="what">晚饭，18:30 走<small>跨年夜营业时间未核实，先订位确认</small></div></div>
     <div class="row"><div class="time">18:30 出发</div><div class="what">地铁4站回安德门，约19:15到1701<small>1701 Live House Max，楚翘城</small></div></div>
-    <div class="row"><div class="time">散场后</div><div class="what">楚翘城喝酒，住麓枫<small>Egg Bar 蛋吧 / 千啤酿造，不用打车</small></div></div>
+    <div class="row"><div class="time">散场后</div><div class="what">楚翘城喝酒，回酒店<small>Egg Bar 蛋吧 / 千啤酿造，不用打车</small></div></div>
   </div>
 </section>
 
@@ -86,7 +86,7 @@
   <p class="sub">「慢游·小镇跨年嘉年华」高淳国际慢城</p>
   <div class="card">
     <div class="row"><div class="time">11:00 前后</div><div class="what">退房打车去高淳<small>约100公里，估算¥300–450<span class="tag">未核实</span></small></div></div>
-    <div class="row"><div class="time">13:00 前后</div><div class="what">到酒店入住、午饭休息<small>清沐精选，S9高淳站附近</small></div></div>
+    <div class="row"><div class="time">13:00 前后</div><div class="what">到酒店入住、午饭休息<small>S9高淳站附近</small></div></div>
     <div class="row"><div class="time">14:40</div><div class="what">打车去国际慢城，15:30到</div></div>
     <div class="row"><div class="time">14:30</div><div class="what skip">河西暮浪（跳过）</div></div>
     <div class="row"><div class="time">15:30</div><div class="what">录耳 Lur:</div></div>
@@ -111,6 +111,24 @@
     <div class="row"><div class="time">20:20</div><div class="what">柏林护士 BerlinPsychoNurses</div></div>
     <div class="row"><div class="time">1.3 可选</div><div class="what">MOSS DAY3<small>v是兔子 / 丢莱卡 / Fayzz / 伤心欲绝 / Shanghai Qiutian / Carsick Cars</small></div></div>
   </div>
+</section>
+
+<section id="plan">
+  <h2>大家想加的行程</h2>
+  <p class="sub">想加的安排写进来，哪天、几点、去哪，大家都能看到。</p>
+  <form id="planForm">
+    <div class="grid2">
+      <select name="day"><option>12.31</option><option>1.1</option><option>1.2</option><option>1.3</option><option>待定</option></select>
+      <input name="time" placeholder="时间，如 15:00">
+    </div>
+    <input name="title" placeholder="想加的行程（必填），如：去先锋书店" required>
+    <div class="grid2">
+      <input name="added_by" placeholder="你的名字">
+      <input name="note" placeholder="备注">
+    </div>
+    <button type="submit">加进行程</button>
+  </form>
+  <div id="planList"></div>
 </section>
 
 <section id="places">
@@ -262,9 +280,18 @@
   // ---------- 大家想去的店 ----------
   var places = [];
   function renderPlaces(){
+    var plans = places.filter(function(p){return String(p.name).indexOf("【行程】")===0;});
+    var shops = places.filter(function(p){return String(p.name).indexOf("【行程】")!==0;});
+    var pbox = document.getElementById("planList");
+    pbox.innerHTML = plans.length ? plans.map(function(p){
+      var meta = [p.added_by, p.note].filter(Boolean).join(" · ");
+      return '<div class="item"><div style="flex:1"><div class="main">'+esc(String(p.name).replace("【行程】",""))+'</div>'+
+        (meta?'<div class="meta">'+esc(meta)+'</div>':'')+
+        '</div><button class="del" data-del-place="'+esc(p.id)+'">删</button></div>';
+    }).join("") : '<p class="empty">还没人加行程，第一个你来。</p>';
     var box = document.getElementById("placeList");
-    if(!places.length){ box.innerHTML = '<p class="empty">还没有人丢店进来，第一个你来。</p>'; return; }
-    box.innerHTML = places.map(function(p){
+    if(!shops.length){ box.innerHTML = '<p class="empty">还没有人丢店进来，第一个你来。</p>'; return; }
+    box.innerHTML = shops.map(function(p){
       var url = safeUrl(p.url), photo = safeUrl(p.photo_url) || (String(p.photo_url||"").indexOf("data:image/")===0 ? p.photo_url : "");
       var html = '<div class="item"><div style="flex:1"><div class="main">'+esc(p.name)+'</div>';
       if(url) html += '<div class="meta"><a href="'+esc(url)+'" target="_blank" rel="noopener">打开链接</a></div>';
@@ -322,6 +349,37 @@
   document.getElementById("placeList").addEventListener("click", function(ev){
     var id = ev.target.getAttribute && ev.target.getAttribute("data-del-place");
     if(!id || !confirm("删掉这家店？")) return;
+    if(sb){
+      sb.from("places").delete().eq("id", id).then(function(r){
+        if(r.error){ alert("删除失败："+r.error.message); return; } loadPlaces();
+      });
+    } else {
+      places = places.filter(function(p){return String(p.id)!==String(id);});
+      placeLocal.save(places); renderPlaces();
+    }
+  });
+
+  document.getElementById("planForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var form = ev.target, f = new FormData(form);
+    var title = String(f.get("title")||"").trim(); if(!title) return;
+    var day = String(f.get("day")||"").trim(), time = String(f.get("time")||"").trim();
+    var row = { name:"【行程】"+day+(time?" "+time:"")+" "+title, url:"", photo_url:"",
+                added_by:String(f.get("added_by")||"").trim(),
+                note:String(f.get("note")||"").trim() };
+    if(sb){
+      sb.from("places").insert(row).then(function(r){
+        if(r.error){ alert("保存失败："+r.error.message); return; }
+        form.reset(); loadPlaces();
+      });
+    } else {
+      row.id = "local-"+Date.now(); places.unshift(row); placeLocal.save(places);
+      form.reset(); renderPlaces();
+    }
+  });
+  document.getElementById("planList").addEventListener("click", function(ev){
+    var id = ev.target.getAttribute && ev.target.getAttribute("data-del-place");
+    if(!id || !confirm("删掉这条行程？")) return;
     if(sb){
       sb.from("places").delete().eq("id", id).then(function(r){
         if(r.error){ alert("删除失败："+r.error.message); return; } loadPlaces();
