@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南京跨年三连演</title>
+<style>
+  :root{--bg:#0d0d0f;--card:#17171b;--line:#2a2a31;--text:#f2f0eb;--muted:#a7a29a;--red:#e63b2e;--gold:#e8b34b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;padding:0 16px 64px}
+  .wrap{max-width:640px;margin:0 auto}
+  header{padding:44px 0 28px;border-bottom:1px solid var(--line)}
+  header .dates{color:var(--red);font-weight:700;letter-spacing:.18em;font-size:13px}
+  header h1{font-size:40px;line-height:1.15;margin:10px 0 12px;font-weight:900}
+  header .rule{width:56px;height:4px;background:var(--red);margin-bottom:14px}
+  header p{color:var(--muted);font-size:15px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px;position:sticky;top:0;background:var(--bg);z-index:5}
+  nav a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+  nav a:active{border-color:var(--red)}
+  section{padding-top:34px}
+  h2{font-size:22px;margin-bottom:4px}
+  h2 .day{color:var(--red)}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .row{display:flex;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:none}
+  .time{color:var(--gold);font-weight:700;font-size:14px;min-width:92px;flex-shrink:0}
+  .what{font-size:15px}
+  .what small{display:block;color:var(--muted);font-size:13px}
+  .tag{display:inline-block;font-size:12px;color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+  .skip{color:var(--muted);text-decoration:line-through}
+  .notice{background:#241a12;border:1px solid #6b4a1e;color:#f0c98a;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;display:none}
+  form{display:grid;gap:10px;margin-bottom:14px}
+  input,select,textarea{background:#101014;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font-size:15px;width:100%;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{background:var(--red);color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:700;cursor:pointer}
+  button:active{opacity:.85}
+  .item{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .item .main{font-size:15px;word-break:break-all}
+  .item .meta{color:var(--muted);font-size:13px;margin-top:2px;word-break:break-all}
+  .item a{color:var(--gold)}
+  .item img{max-width:100%;border-radius:10px;margin-top:8px;display:block}
+  .del{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:400;height:fit-content;flex-shrink:0}
+  .total{font-size:18px;font-weight:800;margin:6px 0 14px}
+  .total span{color:var(--red)}
+  .cats{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .empty{color:var(--muted);font-size:14px;padding:8px 0}
+  .check{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:15px}
+  .check input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);flex-shrink:0}
+  .check.done label{color:var(--muted);text-decoration:line-through}
+  .check label{flex:1}
+  .addrow{display:flex;gap:10px}
+  .addrow input{flex:1}
+  .addrow button{padding:11px 18px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding-top:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="dates">2026.12.31 — 2027.01.02</div>
+  <h1>南京跨年三连演</h1>
+  <div class="rule"></div>
+  <p>12.31 1701 跨年特场 · 1.1 高淳慢城 · 1.2 MOSS DAY2</p>
+</header>
+<nav>
+  <a href="#d1231">12.31</a><a href="#d0101">1.1</a><a href="#d0102">1.2</a>
+  <a href="#places">大家想去的店</a><a href="#expenses">记账</a><a href="#pack">带什么</a>
+</nav>
+
+<section id="d1231">
+  <h2><span class="day">12.31</span> 1701 跨年夜</h2>
+  <p class="sub">「声生不息」Space Circle × 1701 Music Park 跨年特场</p>
+  <div class="card">
+    <div class="row"><div class="time">下午</div><div class="what">入住麓枫酒店放行李<small>楚翘城内，安德门大街57号，1701 同址</small></div></div>
+    <div class="row"><div class="time">16:00 前后</div><div class="what">1号线去新街口吃晚饭<small>首选小厨娘淮扬菜（艾尚天地）；或南京大牌档「家1994」（德基三期青石街，一期旧店暂定营业别去错）；或老门东寻魏·金陵十二菜、竹里馆（回程多留15分钟）</small></div></div>
+    <div class="row"><div class="time">17:00–18:30</div><div class="what">晚饭，18:30 走<small>跨年夜营业时间未核实，先订位确认</small></div></div>
+    <div class="row"><div class="time">18:30 出发</div><div class="what">地铁4站回安德门，约19:15到1701<small>1701 Live House Max，楚翘城</small></div></div>
+    <div class="row"><div class="time">散场后</div><div class="what">楚翘城喝酒，住麓枫<small>Egg Bar 蛋吧 / 千啤酿造，不用打车</small></div></div>
+  </div>
+</section>
+
+<section id="d0101">
+  <h2><span class="day">1.1</span> 高淳慢城</h2>
+  <p class="sub">「慢游·小镇跨年嘉年华」高淳国际慢城</p>
+  <div class="card">
+    <div class="row"><div class="time">11:00 前后</div><div class="what">退房打车去高淳<small>约100公里，估算¥300–450<span class="tag">未核实</span></small></div></div>
+    <div class="row"><div class="time">13:00 前后</div><div class="what">到酒店入住、午饭休息<small>清沐精选，S9高淳站附近</small></div></div>
+    <div class="row"><div class="time">14:40</div><div class="what">打车去国际慢城，15:30到</div></div>
+    <div class="row"><div class="time">14:30</div><div class="what skip">河西暮浪（跳过）</div></div>
+    <div class="row"><div class="time">15:30</div><div class="what">录耳 Lur:</div></div>
+    <div class="row"><div class="time">16:30</div><div class="what">苏照钦797</div></div>
+    <div class="row"><div class="time">17:30</div><div class="what">短跑小说</div></div>
+    <div class="row"><div class="time">18:30</div><div class="what">小狗的骨头</div></div>
+    <div class="row"><div class="time">19:30–20:20</div><div class="what">鱼条 Fish Stick</div></div>
+    <div class="row"><div class="time">散场后</div><div class="what">回高淳酒店</div></div>
+  </div>
+</section>
+
+<section id="d0102">
+  <h2><span class="day">1.2</span> 回市区 MOSS DAY2</h2>
+  <p class="sub">南部新城 MOSS 野苔新年特别场 · 秦淮湾文化客厅</p>
+  <div class="card">
+    <div class="row"><div class="time">中午前</div><div class="what">S9 回市区</div></div>
+    <div class="row"><div class="time">15:00</div><div class="what">酸的房间</div></div>
+    <div class="row"><div class="time">16:00</div><div class="what">Silly Function</div></div>
+    <div class="row"><div class="time">17:00</div><div class="what">沉默橙</div></div>
+    <div class="row"><div class="time">18:00</div><div class="what">白纸扇</div></div>
+    <div class="row"><div class="time">19:00</div><div class="what">海皮威尔</div></div>
+    <div class="row"><div class="time">20:20</div><div class="what">柏林护士 BerlinPsychoNurses</div></div>
+    <div class="row"><div class="time">1.3 可选</div><div class="what">MOSS DAY3<small>v是兔子 / 丢莱卡 / Fayzz / 伤心欲绝 / Shanghai Qiutian / Carsick Cars</small></div></div>
+  </div>
+</section>
+
+<section id="places">
+  <h2>大家想去的店</h2>
+  <p class="sub">把想去的饭店、酒吧链接或照片丢进来，大家都能看到。</p>
+  <div class="notice" id="placesNotice"></div>
+  <form id="placeForm">
+    <input name="name" placeholder="店名（必填）" required>
+    <input name="url" placeholder="链接：大众点评 / 小红书 / 地图（选填）" inputmode="url">
+    <input name="photo_url" placeholder="照片链接（选填，或在下面选照片）" inputmode="url">
+    <input name="photo_file" type="file" accept="image/*">
+    <div class="grid2">
+      <input name="added_by" placeholder="你的名字">
+      <input name="note" placeholder="备注">
+    </div>
+    <button type="submit">丢进来</button>
+  </form>
+  <div id="placeList"></div>
+</section>
+
+<section id="expenses">
+  <h2>记账</h2>
+  <p class="sub">车费、住宿、吃饭、喝酒，谁花的谁填，大家都能看到。门票不用记。</p>
+  <div class="notice" id="expensesNotice"></div>
+  <div class="total">总计 <span id="expTotal">¥0</span></div>
+  <div class="cats" id="expCats"></div>
+  <form id="expForm">
+    <div class="grid2">
+      <select name="category">
+        <option>车费</option><option>住宿</option><option>吃饭</option><option>喝酒</option><option>其他</option>
+      </select>
+      <input name="amount" type="number" step="0.01" min="0" placeholder="金额 ¥（必填）" required>
+    </div>
+    <div class="grid2">
+      <input name="paid_by" placeholder="谁付的">
+      <input name="note" placeholder="备注，如：去高淳打车">
+    </div>
+    <button type="submit">记一笔</button>
+  </form>
+  <div id="expList"></div>
+</section>
+
+<section id="pack">
+  <h2>出门带什么</h2>
+  <p class="sub">自己的清单，打勾只存在你手机上。</p>
+  <div id="packList"></div>
+  <form id="packForm" class="addrow" style="margin-top:12px">
+    <input name="item" placeholder="加一样要带的东西">
+    <button type="submit">添加</button>
+  </form>
+</section>
+
+<footer>南京跨年三连演 · 朋友小圈子用，链接别乱传</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+  "use strict";
+  var cfg = window.SITE_CONFIG || {};
+  var configured = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
+    cfg.SUPABASE_URL.indexOf("你的") === -1 && cfg.SUPABASE_ANON_KEY.indexOf("你的") === -1;
+  var sb = configured ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function safeUrl(u){
+    u = String(u||"").trim(); if(!u) return "";
+    if(!/^https?:\/\//i.test(u)) u = "https://" + u;
+    try{ var p = new URL(u); return (p.protocol==="http:"||p.protocol==="https:") ? p.href : ""; }
+    catch(e){ return ""; }
+  }
+
+  // ---------- 数据层：Supabase 或 localStorage 演示模式 ----------
+  var demoNotice = "演示模式：还没接上共享数据库，你填的只存在自己手机上，其他人看不到。接上 Supabase 后这里会自动变成共享的。";
+  function localStore(key){
+    return {
+      list: function(){ try{return JSON.parse(localStorage.getItem(key)||"[]");}catch(e){return[];} },
+      save: function(rows){ localStorage.setItem(key, JSON.stringify(rows)); }
+    };
+  }
+  var expLocal = localStore("trip_expenses_demo");
+  var placeLocal = localStore("trip_places_demo");
+
+  function showNotices(){
+    if(configured) return;
+    ["placesNotice","expensesNotice"].forEach(function(id){
+      var el = document.getElementById(id); el.textContent = demoNotice; el.style.display = "block";
+    });
+  }
+
+  // ---------- 记账 ----------
+  var expenses = [];
+  function renderExpenses(){
+    var total = 0, byCat = {};
+    expenses.forEach(function(e){
+      var a = Number(e.amount)||0; total += a;
+      byCat[e.category] = (byCat[e.category]||0) + a;
+    });
+    document.getElementById("expTotal").textContent = "¥" + total.toFixed(2).replace(/\.00$/,"");
+    document.getElementById("expCats").textContent =
+      Object.keys(byCat).map(function(k){return k+" ¥"+byCat[k].toFixed(2).replace(/\.00$/,"");}).join(" · ");
+    var box = document.getElementById("expList");
+    if(!expenses.length){ box.innerHTML = '<p class="empty">还没记账，第一笔谁来？</p>'; return; }
+    box.innerHTML = expenses.map(function(e){
+      return '<div class="item"><div><div class="main">'+esc(e.category)+' ¥'+esc(e.amount)+'</div>'+
+        '<div class="meta">'+esc([e.paid_by, e.note].filter(Boolean).join(" · "))+'</div></div>'+
+        '<button class="del" data-del-exp="'+esc(e.id)+'">删</button></div>';
+    }).join("");
+  }
+  function loadExpenses(){
+    if(sb){
+      sb.from("expenses").select("*").order("created_at",{ascending:false}).then(function(r){
+        if(r.error){ console.error(r.error); return; }
+        expenses = r.data||[]; renderExpenses();
+      });
+    } else { expenses = expLocal.list(); renderExpenses(); }
+  }
+  document.getElementById("expForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = new FormData(ev.target);
+    var row = { category:f.get("category"), amount:Number(f.get("amount")),
+                paid_by:String(f.get("paid_by")||"").trim(), note:String(f.get("note")||"").trim() };
+    if(!(row.amount>0)) return;
+    if(sb){
+      sb.from("expenses").insert(row).then(function(r){
+        if(r.error){ alert("保存失败："+r.error.message); return; }
+        ev.target.reset(); loadExpenses();
+      });
+    } else {
+      row.id = "local-"+Date.now(); expenses.unshift(row); expLocal.save(expenses);
+      ev.target.reset(); renderExpenses();
+    }
+  });
+  document.getElementById("expList").addEventListener("click", function(ev){
+    var id = ev.target.getAttribute && ev.target.getAttribute("data-del-exp");
+    if(!id || !confirm("删掉这笔？")) return;
+    if(sb){
+      sb.from("expenses").delete().eq("id", id).then(function(r){
+        if(r.error){ alert("删除失败："+r.error.message); return; } loadExpenses();
+      });
+    } else {
+      expenses = expenses.filter(function(e){return String(e.id)!==String(id);});
+      expLocal.save(expenses); renderExpenses();
+    }
+  });
+
+  // ---------- 大家想去的店 ----------
+  var places = [];
+  function renderPlaces(){
+    var box = document.getElementById("placeList");
+    if(!places.length){ box.innerHTML = '<p class="empty">还没有人丢店进来，第一个你来。</p>'; return; }
+    box.innerHTML = places.map(function(p){
+      var url = safeUrl(p.url), photo = safeUrl(p.photo_url) || (String(p.photo_url||"").indexOf("data:image/")===0 ? p.photo_url : "");
+      var html = '<div class="item"><div style="flex:1"><div class="main">'+esc(p.name)+'</div>';
+      if(url) html += '<div class="meta"><a href="'+esc(url)+'" target="_blank" rel="noopener">打开链接</a></div>';
+      if(photo) html += '<img src="'+esc(photo)+'" alt="'+esc(p.name)+'" loading="lazy">';
+      var meta = [p.added_by, p.note].filter(Boolean).join(" · ");
+      if(meta) html += '<div class="meta">'+esc(meta)+'</div>';
+      html += '</div><button class="del" data-del-place="'+esc(p.id)+'">删</button></div>';
+      return html;
+    }).join("");
+  }
+  function loadPlaces(){
+    if(sb){
+      sb.from("places").select("*").order("created_at",{ascending:false}).then(function(r){
+        if(r.error){ console.error(r.error); return; }
+        places = r.data||[]; renderPlaces();
+      });
+    } else { places = placeLocal.list(); renderPlaces(); }
+  }
+  function fileToDataUrl(file){
+    return new Promise(function(resolve){
+      if(!file || !file.size){ resolve(""); return; }
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var max = 900, scale = Math.min(1, max/Math.max(img.width, img.height));
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.width*scale); c.height = Math.round(img.height*scale);
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL("image/jpeg",0.72));
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(""); };
+      img.src = url;
+    });
+  }
+  document.getElementById("placeForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var form = ev.target, f = new FormData(form);
+    var name = String(f.get("name")||"").trim(); if(!name) return;
+    fileToDataUrl(form.photo_file.files[0]).then(function(dataUrl){
+      var row = { name:name, url:safeUrl(f.get("url")),
+                  photo_url: dataUrl || safeUrl(f.get("photo_url")),
+                  added_by:String(f.get("added_by")||"").trim(),
+                  note:String(f.get("note")||"").trim() };
+      if(sb){
+        sb.from("places").insert(row).then(function(r){
+          if(r.error){ alert("保存失败："+r.error.message); return; }
+          form.reset(); loadPlaces();
+        });
+      } else {
+        row.id = "local-"+Date.now(); places.unshift(row); placeLocal.save(places);
+        form.reset(); renderPlaces();
+      }
+    });
+  });
+  document.getElementById("placeList").addEventListener("click", function(ev){
+    var id = ev.target.getAttribute && ev.target.getAttribute("data-del-place");
+    if(!id || !confirm("删掉这家店？")) return;
+    if(sb){
+      sb.from("places").delete().eq("id", id).then(function(r){
+        if(r.error){ alert("删除失败："+r.error.message); return; } loadPlaces();
+      });
+    } else {
+      places = places.filter(function(p){return String(p.id)!==String(id);});
+      placeLocal.save(places); renderPlaces();
+    }
+  });
+
+  // ---------- 出门带什么（本地清单，不共享） ----------
+  var PACK_KEY = "trip_packing_v1";
+  var defaults = ["身份证","充电器","充电宝","耳塞","暖宝宝","厚外套","舒适的鞋","纸巾","润唇膏","常用药","雨伞","现金零钱","耳机"];
+  var pack;
+  try{ pack = JSON.parse(localStorage.getItem(PACK_KEY)||"null"); }catch(e){ pack = null; }
+  if(!Array.isArray(pack)) pack = defaults.map(function(t){return {t:t,done:false};});
+  function savePack(){ localStorage.setItem(PACK_KEY, JSON.stringify(pack)); }
+  function renderPack(){
+    document.getElementById("packList").innerHTML = pack.map(function(it,i){
+      return '<div class="check'+(it.done?" done":"")+'">'+
+        '<input type="checkbox" id="pack'+i+'" data-pack="'+i+'"'+(it.done?" checked":"")+'>'+
+        '<label for="pack'+i+'">'+esc(it.t)+'</label>'+
+        '<button class="del" data-del-pack="'+i+'">删</button></div>';
+    }).join("");
+  }
+  document.getElementById("packList").addEventListener("change", function(ev){
+    var i = ev.target.getAttribute && ev.target.getAttribute("data-pack");
+    if(i===null || i===undefined) return;
+    pack[Number(i)].done = ev.target.checked; savePack(); renderPack();
+  });
+  document.getElementById("packList").addEventListener("click", function(ev){
+    var i = ev.target.getAttribute && ev.target.getAttribute("data-del-pack");
+    if(i===null || i===undefined) return;
+    pack.splice(Number(i),1); savePack(); renderPack();
+  });
+  document.getElementById("packForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = String(new FormData(ev.target).get("item")||"").trim(); if(!v) return;
+    pack.push({t:v,done:false}); savePack(); renderPack(); ev.target.reset();
+  });
+
+  showNotices(); loadExpenses(); loadPlaces(); renderPack();
+})();
+</script>
+</body>
+</html>
