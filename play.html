@@ -57,7 +57,7 @@ var images = IMGS.map(function(s){ var i = new Image(); i.src = s; return i; });
 
 var balls = [], score = 0, over = false, aimX = W/2, dragging = false, canDrop = true, overTimer = 0;
 var best = Number(localStorage.getItem("catMergeBest") || 0);
-var nextLevel = randLevel();
+var nextLevel = 0; // 第一顆固定最小
 function randLevel(){ var r = Math.random(); return r < .5 ? 0 : (r < .85 ? 1 : 2); }
 function setScore(v){
   score = v;
@@ -76,7 +76,7 @@ function drop(){
   setTimeout(function(){ canDrop = true; }, 450);
 }
 function restart(){
-  balls = []; over = false; overTimer = 0; canDrop = true;
+  balls = []; nextLevel = 0; over = false; overTimer = 0; canDrop = true;
   document.getElementById("over").style.display = "none";
   setScore(0);
 }
