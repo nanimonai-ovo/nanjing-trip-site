@@ -39,7 +39,7 @@
     <button id="again">再來一局</button>
   </div>
 </div>
-<div id="bar"><div id="chain"></div><button id="restart">重新開始</button></div>
+<div id="bar"><div id="chain" style="color:#ff8fb2;font-size:14px">兩個相同的碰在一起會變大，猜猜最後變成什麼？</div><button id="restart">重新開始</button></div>
 <div class="hint">按住拖動瞄準，鬆手放下 · 兩個相同合成更大的</div>
 <script>
 "use strict";
@@ -55,13 +55,6 @@ cv.style.aspectRatio = W + "/" + H;
 ctx.scale(DPR, DPR);
 var images = IMGS.map(function(s){ var i = new Image(); i.src = s; return i; });
 
-var chain = document.getElementById("chain");
-NAMES.forEach(function(n, i){
-  var im = document.createElement("img");
-  im.src = IMGS[i]; im.alt = n; im.title = n;
-  var s = 18 + i * 4; im.style.width = s + "px"; im.style.height = s + "px";
-  chain.appendChild(im);
-  if (i < 5){ var a = document.createElement("i"); a.textContent = "›"; chain.appendChild(a); }
 });
 
 var balls = [], score = 0, over = false, aimX = W/2, dragging = false, canDrop = true, overTimer = 0;
