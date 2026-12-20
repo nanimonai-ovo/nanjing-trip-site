@@ -55,8 +55,6 @@ cv.style.aspectRatio = W + "/" + H;
 ctx.scale(DPR, DPR);
 var images = IMGS.map(function(s){ var i = new Image(); i.src = s; return i; });
 
-});
-
 var balls = [], score = 0, over = false, aimX = W/2, dragging = false, canDrop = true, overTimer = 0;
 var best = Number(localStorage.getItem("catMergeBest") || 0);
 var nextLevel = randLevel();
